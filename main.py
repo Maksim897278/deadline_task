@@ -23,8 +23,33 @@ def deadline_score(pass_date: str, deadline_date: str) -> int:
 
     return max(0, 5 - weeks_late)
 
+def late_list(grades: dict, deadline_date: str) -> List[str]:
+    """
+    Возвращает фамилии студентов, сдавших работу позже дедлайна.
+
+    grades: словарь, где ключи — фамилии, значения — даты сдачи.
+    deadline_date: установленная дата дедлайна.
+
+    Возвращает отсортированный по алфавиту список фамилий.
+    """
+
+    date_format = "%d.%m.%Y"
+    deadline = datetime.strptime(deadline_date, date_format)
+
+    late_students = []
+
+    for surname, pass_date in grades.items():
+        student_date = datetime.strptime(pass_date, date_format)
+
+        if student_date > deadline:
+            late_students.append(surname)
+
+    late_students.sort()
+
+    return late_students
 
 def main():
+
     deadline = input("Введите дату дедлайна (ДД.ММ.ГГГГ): ")
 
     try:
@@ -37,6 +62,29 @@ def main():
         score = deadline_score(pass_date, deadline)
 
         print(f"\nКоличество полученных баллов: {score}")
+
+        # Вводим данные о студентах
+        grades = {}
+        count = int(input("\nВведите количество студентов: "))
+
+        for i in range(count):
+            surname = input(f"Введите фамилию студента №{i + 1}: ")
+            date = input("Введите дату сдачи работы: ")
+
+            grades[surname] = date
+
+        # Проверяем работу второй функции
+        late_students = late_list(grades, deadline)
+
+        print("\nСтуденты, сдавшие работу позже дедлайна:")
+
+        if len(late_students) > 0:
+            for surname in late_students:
+                print(surname)
+        else:
+            print("Все студенты сдали работу вовремя.")
+
+        print(f"\nВсего опоздавших студентов: {len(late_students)}")
 
     except ValueError as error:
         print(f"Ошибка ввода: {error}")
