@@ -19,9 +19,19 @@ def deadline_score(pass_date: str, deadline_date: str) -> int:
         return 5
 
     days_late = (pass_date - deadline_date).days
-    weeks_late = days_late // 7
-
-    return max(0, 5 - weeks_late)
+    
+    if days_late <= 0:
+        return 5
+    elif days_late <= 7:
+        return 4
+    elif days_late <= 14:
+        return 3
+    elif days_late <= 21:
+        return 2
+    elif days_late <= 28:
+        return 1
+    else:
+        return 0
 
 def late_list(grades: dict, deadline_date: str) -> List[str]:
     """
